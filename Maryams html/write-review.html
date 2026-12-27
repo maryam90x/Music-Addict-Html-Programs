@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Addict — Write a Review</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Music Addict" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" >
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="album.html" class="nav-link">Album</a>
+        <a href="genre.html" class="nav-link">Genre</a>
+        <a href="artists.html" class="nav-link">Artists</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="write-review.html" class="btn-review is-current">+ Write A Review!</a>
+        <a href="profile.html" class="profile-btn"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="review-layout">
+
+      <!-- Review Form (Backend Work: POST /api/reviews & POST /api/reviews/drafts) -->
+
+      <section class="review-form-panel">
+        <p class="review-kicker">REVIEW YOUR FAVORITES!</p>
+        <h1 id="write-review-heading" class="panel-title review-heading">Write a Review</h1>
+        <p class="review-subtitle">Share your thoughts, rate the album, and help listeners discover great music.</p>
+
+        <form id="write-review-form" class="review-form" novalidate>
+          <div class="field-group">
+            <label for="album-search-input" class="field-label">Album</label>
+            <div class="input-with-icon">
+              <input
+                type="text"
+                id="album-search-input"
+                name="album"
+                list="album-suggestions"
+                placeholder="Search for an album to review..."
+                autocomplete="off"
+                required
+              />
+              <datalist id="album-suggestions"></datalist>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Your Rating</span>
+            <div class="rating-box">
+              <div class="star-picker" id="star-picker">
+                <button type="button" class="star-btn" data-rating="1" >&#9733;</button>
+                <button type="button" class="star-btn" data-rating="2" >&#9733;</button>
+                <button type="button" class="star-btn" data-rating="3" >&#9733;</button>
+                <button type="button" class="star-btn" data-rating="4" >&#9733;</button>
+                <button type="button" class="star-btn" data-rating="5" >&#9733;</button>
+              </div>
+              <span class="rating-readout" id="rating-readout">0 / 5</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="review-title" class="field-label">Review Title</label>
+            <input
+              type="text"
+              id="review-title"
+              name="title"
+              placeholder="Sum up your take in one sentence..."
+              maxlength="140"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="review-body" class="field-label">Your Review</label>
+            <textarea
+              id="review-body"
+              name="body"
+              rows="5"
+              placeholder="Write about the production, standout tracks, lyrics, and overall vibe..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="bottom-form-row">
+            <div class="field-group standout-field">
+              <label for="standout-track" class="field-label">Standout Track (Optional)</label>
+              <input
+                type="text"
+                id="standout-track"
+                name="standoutTrack"
+                placeholder="Select a track..."
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary-purple">Publish Review</button>
+              <button type="button" class="btn-secondary-light" id="save-draft-btn">Save Draft</button>
+            </div>
+          </div>
+
+          <p class="form-status" id="review-status"></p>
+        </form>
+      </section>
+
+      <!-- Right: Selected Album Preview + Guidelines -->
+      <aside class="review-sidebar">
+        <section class="panel selected-album-card">
+          <p class="sidebar-kicker">SELECTED ALBUM</p>
+          <div class="selected-album-top">
+            <div class="selected-cover" id="selected-cover">COVER</div>
+            <div class="selected-meta">
+              <h2 id="selected-album-title">Album Name</h2>
+              <p id="selected-album-artist">Artist Name</p>
+              <p id="selected-album-genre-year">Genre &middot; Year</p>
+              <p id="selected-album-length">00 Tracks &middot; 00 min</p>
+            </div>
+          </div>
+
+          <hr class="sidebar-divider" />
+
+          <div class="tags-block">
+            <h3 class="tags-heading">Tags</h3>
+            <div class="tags-list" id="tags-list">
+              <button type="button" class="tag-chip is-selected" data-tag="No-Skip">No-Skip</button>
+              <button type="button" class="tag-chip is-selected" data-tag="Atmospheric">Atmospheric</button>
+              <button type="button" class="tag-chip tag-add-btn" id="add-tag-btn">+ Add</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel guidelines-card">
+          <h2>Review Guidelines</h2>
+          <ul>
+            <li>Mention what stood out about the sound or lyrics.</li>
+            <li>Highlight 1&ndash;2 favorite tracks for new listeners.</li>
+            <li>Keep critique constructive and respectful.</li>
+          </ul>
+          <a href="guidelines.html" class="guidelines-link">Read full community rules &rarr;</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo-link">
+          <img src="logo.jpg" alt="Music Addict" class="footer-logo-img" />
+        </a>
+        <p class="footer-copy">
+          Your daily hub for album reviews, curated playlists, and music critique. Created by listeners, for addicts.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>DISCOVER</h3>
+        <ul>
+          <li><a href="albums.html?filter=new">New Releases</a></li>
+          <li><a href="albums.html?sort=top">Top Rated</a></li>
+          <li><a href="genres.html">Genres</a></li>
+          <li><a href="editors-picks.html">Critics Picks</a></li>
+          <li><a href="upcoming.html">Upcoming</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>COMMUNITY</h3>
+        <ul>
+          <li><a href="reviews.html">User Reviews</a></li>
+          <li><a href="reviewers.html">Top Reviewers</a></li>
+          <li><a href="playlists.html">Playlists</a></li>
+          <li><a href="write-review.html">Submit a Review</a></li>
+          <li><a href="guidelines.html">Guidelines</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>COMPANY</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Editorial Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="advertise.html">Advertise</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h3>STAY TUNED</h3>
+        <p>Get weekly review digests</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" name="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter-status" id="newsletter-status"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Music Addict. All rights reserved.</span>
+      <div class="legal-links">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookies.html">Cookie Settings</a>
+        <a href="data.html">API &amp; Data</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="mock_data.js"></script>
+  <script src="main.js"></script>
+  <script src="write-review.js"></script>
+</body>
+</html>

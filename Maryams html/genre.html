@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Addict — Genres</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Music Addict" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="album.html" class="nav-link">Album</a>
+        <a href="genre.html" class="nav-link is-active">Genre</a>
+        <a href="artists.html" class="nav-link">Artists</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="write-review.html" class="btn-review">+ Write A Review!</a>
+        <a href="profile.html" class="profile-btn"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- Search Bar (Backend Work: GET /api/genres?q=) -->
+
+    <section class="genre-search-section">
+      <div class="genre-search-box">
+        <input
+          type="search"
+          id="genre-search-input"
+          placeholder="Search genres, subgenres, or tags..."/>
+      </div>
+    </section>
+
+    <!-- Genre Grid (Backend Work: GET /api/genres) -->
+
+    <section class="genres-section">
+      <div class="genres-grid" id="genres-grid-container">
+        <!-- Populated by genres.js -->
+      </div>
+
+      <div class="view-more-wrap">
+        <button type="button" class="view-more-btn" id="genre-view-more-btn">
+          View more <span>&#8964;</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo-link">
+          <img src="logo.jpg" alt="Music Addict" class="footer-logo-img" />
+        </a>
+        <p class="footer-copy">
+          Your daily hub for album reviews, curated playlists, and music critique. Created by listeners, for addicts.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>DISCOVER</h3>
+        <ul>
+          <li><a href="albums.html?filter=new">New Releases</a></li>
+          <li><a href="albums.html?sort=top">Top Rated</a></li>
+          <li><a href="genres.html">Genres</a></li>
+          <li><a href="editors-picks.html">Critics Picks</a></li>
+          <li><a href="upcoming.html">Upcoming</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>COMMUNITY</h3>
+        <ul>
+          <li><a href="reviews.html">User Reviews</a></li>
+          <li><a href="reviewers.html">Top Reviewers</a></li>
+          <li><a href="playlists.html">Playlists</a></li>
+          <li><a href="write-review.html">Submit a Review</a></li>
+          <li><a href="guidelines.html">Guidelines</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>COMPANY</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Editorial Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="advertise.html">Advertise</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h3>STAY TUNED</h3>
+        <p>Get weekly review digests</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" name="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter-status" id="newsletter-status"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Music Addict. All rights reserved.</span>
+      <div class="legal-links">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookies.html">Cookie Settings</a>
+        <a href="data.html">API &amp; Data</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="mock_data.js"></script>
+  <script src="main.js"></script>
+  <script src="genres.js"></script>
+</body>
+</html>
