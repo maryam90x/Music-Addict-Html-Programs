@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- So webapplication works on all devices -->
+  <title>Music Addict</title>
+  <style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@font-face {
+  font-family: "GeistPixel";
+  src: url("GeistPixel-Regular-VariableFont_ELSH.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "GeistPixel", "Trebuchet MS", Arial, sans-serif;
+  background: #f8f6fa;
+  color: #160d1c;
+  line-height: 1.5;
+}
+
+    header, footer {
+      background: #110715;
+      color: #f3eff7;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    header a, footer a { color: #e2dce9; text-decoration: none; font-size: 14px; }
+    .brand { font-size: 22px; font-weight: 700; color: #fff; }
+
+    .brand-logo {
+    display: block;
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    }
+
+    nav { display: flex; gap: 6px; }
+    nav a { padding: 7px 15px; border-radius: 999px; }
+    nav a:hover { background: #736c89; }
+    nav .active { background: #2c1e36; color: #fff; }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 34px 22px 54px; }
+    .hero { text-align: center; margin-bottom: 30px; }
+    .hero h1 { font-size: 40px; margin-bottom: 6px; }
+    .hero p { color: #5f5868; margin-bottom: 16px; }
+
+    .box {
+      background: #fff;
+      border: 1px solid #e4dfea;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(17, 7, 21, 0.04);
+    }
+
+    .box h2 { font-size: 21px; margin-bottom: 16px; }
+
+    .album-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .album {
+      border: 1px solid #e4dfea;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      background: #fcfbfe;
+    }
+
+    .cover {
+      width: 64px; height: 64px; border-radius: 9px;
+      background: #ece7f2; color: #5f5868; font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .album small { display: block; color: #5f5868; font-size: 12px; }
+
+    #reviewsScroll {
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: #9b89b5 #f1edf6;
+    }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .review {
+      border: 1px solid #e4dfea;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fcfbfe;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .review p { font-size: 13px; color: #352e3d; }
+
+    .btn {
+      display: inline-block;
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: #6728d4; }
+
+    .like {
+      align-self: flex-end;
+      margin-top: auto;
+      background: #f1edf6;
+      color: #24192e;
+      border: 1px solid #dcd5e6;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .like.on { background: #ebe0ff; border-color: #7c3aed; color: #6728d4; }
+    .cta { margin-top: 18px; text-align: center; }
+    .cta p { color: #5f5868; font-size: 14px; margin-bottom: 10px; }
+
+    footer a 
+    {
+  margin-right: 14px;
+  color: #e2dce9;
+  text-decoration: none;
+    }
+
+    footer a:hover  
+    {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+    }
+    
+    footer span { font-size: 13px; color: #c7c0d1; }
+
+    /* pop-up window for write a review */
+    #modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 7, 21, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    #modal.open { display: flex; }
+
+    #modal form {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      padding: 22px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #modal label { font-size: 13px; }
+    #modal select, #modal textarea {
+      padding: 9px 11px;
+      border: 1px solid #d9d2e3;
+      border-radius: 9px;
+      font-family: inherit;
+    }
+
+    #modal textarea { min-height: 88px; resize: vertical; }
+    .row-end { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .ghost {
+      background: #f1edf6;
+      color: #160d1c;
+      border: 1px solid #d9d2e3;
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .album-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .album-grid, .reviews-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Music Addict" class="brand-logo" />
+        </a>
+    <nav>
+      <a class="active" href="index.html">Home</a>
+      <a href="album.html">Album</a>
+      <a href="genre.html">Genre</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Discover, Rate &amp; Review Music</h1>
+      <p>Your community hub for honest album critiques, artist discovery, and music discussions.</p>
+    </section>
+
+    <section class="box">
+      <h2>All your favorite albums in one place!</h2>
+      <div class="album-grid" id="albumsGrid"></div>
+      <div class="cta"><a class="btn" href="album.html">View More</a></div>
+    </section>
+
+    <section class="box">
+      <h2>See others Reviews</h2>
+      <div id="reviewsScroll">
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+      <div class="cta">
+        <p id="emptyMsg" hidden>No reviews yet. Be the first to share your thoughts!</p>
+        <button class="btn" id="openModal" type="button">+ Write A Review!</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>Music Addict</strong> — A Community for Album Reviews</span>
+    <div>
+      <a href="about.html">About</a>
+      <a href="guidelines.html">Guidelines</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span>© 2026 Music Addict</span>
+  </footer>
+
+  <div id="modal">
+    <form id="reviewForm">
+      <h3>Write A Review</h3>
+      <label for="albumSelect">Album</label>
+      <select id="albumSelect"></select>
+      <label for="ratingSelect">Rating</label>
+      <select id="ratingSelect">
+        <option value="5">★★★★★</option> 
+        <option value="4">★★★★☆</option>
+        <option value="3">★★★☆☆</option>
+        <option value="2">★★☆☆☆</option>
+        <option value="1">★☆☆☆☆</option>
+      </select>
+      <label for="reviewInput">Review</label>
+      <textarea id="reviewInput" placeholder="What stood out to you?" required></textarea>
+      <div class="row-end">
+        <button class="ghost" id="closeModal" type="button">Cancel</button>
+        <button class="btn" type="submit">Post</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
