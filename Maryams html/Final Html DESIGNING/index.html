@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- So webapplication works on all devices -->
-  <title>Music Addict</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!--so webapplication works on all devices -->
+  <title>Music Addict- Home</title>
   <style>
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -152,7 +152,7 @@ body {
     footer span { font-size: 13px; color: #c7c0d1; }
 
     /* pop-up window for write a review */
-    #modal {
+    #Lightbox {
       position: fixed;
       inset: 0;
       background: rgba(17, 7, 21, 0.55);
@@ -162,9 +162,9 @@ body {
       padding: 18px;
     }
 
-    #modal.open { display: flex; }
+    #Lightbox.open { display: flex; }
 
-    #modal form {
+    #Lightbox form {
       background: #fff;
       width: 100%;
       max-width: 420px;
@@ -175,15 +175,15 @@ body {
       gap: 10px;
     }
 
-    #modal label { font-size: 13px; }
-    #modal select, #modal textarea {
+    #Lightbox label { font-size: 13px; }
+    #Lightbox select, #Lightbox textarea {
       padding: 9px 11px;
       border: 1px solid #d9d2e3;
       border-radius: 9px;
       font-family: inherit;
     }
 
-    #modal textarea { min-height: 88px; resize: vertical; }
+    #Lightbox textarea { min-height: 88px; resize: vertical; }
     .row-end { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
     .ghost {
       background: #f1edf6;
@@ -234,7 +234,7 @@ body {
       </div>
       <div class="cta">
         <p id="emptyMsg" hidden>No reviews yet. Be the first to share your thoughts!</p>
-        <button class="btn" id="openModal" type="button">+ Write A Review!</button>
+        <button class="btn" id="openLightbox" type="button">+ Write A Review!</button>
       </div>
     </section>
   </main>
@@ -249,7 +249,7 @@ body {
     <span>© 2026 Music Addict</span>
   </footer>
 
-  <div id="modal">
+  <div id="Lightbox">
     <form id="reviewForm">
       <h3>Write A Review</h3>
       <label for="albumSelect">Album</label>
@@ -265,7 +265,7 @@ body {
       <label for="reviewInput">Review</label>
       <textarea id="reviewInput" placeholder="What stood out to you?" required></textarea>
       <div class="row-end">
-        <button class="ghost" id="closeModal" type="button">Cancel</button>
+        <button class="ghost" id="closeLightbox" type="button">Cancel</button>
         <button class="btn" type="submit">Post</button>
       </div>
     </form>

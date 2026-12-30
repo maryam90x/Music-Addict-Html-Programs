@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--so webapplication works on all devices -->
+  <title>Music Addict - Albums</title>
+  <style>
+    @font-face {
+      font-family: "GeistPixel";
+      src: url("GeistPixel-Regular.ttf") format("truetype");
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "GeistPixel", "Trebuchet MS", Arial, sans-serif;
+      background: #FBF7F7;
+      color: #14111a;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button,
+    select,
+    input {
+      font-family: Arial, "Trebuchet MS", sans-serif;
+    }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@font-face {
+  font-family: "GeistPixel";
+  src: url("GeistPixel-Regular-VariableFont_ELSH.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "GeistPixel", "Trebuchet MS", Arial, sans-serif;
+  background: #f8f6fa;
+  color: #160d1c;
+  line-height: 1.5;
+}
+
+    header, footer {
+      background: #110715;
+      color: #f3eff7;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    header a, footer a { color: #e2dce9; text-decoration: none; font-size: 14px; }
+    .brand { font-size: 22px; font-weight: 700; color: #fff; }
+
+    .brand-logo {
+    display: block;
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    }
+
+    nav { display: flex; gap: 6px; }
+    nav a { padding: 7px 15px; border-radius: 999px; }
+    nav a:hover { background: #736c89; }
+    nav .active { background: #2c1e36; color: #fff; }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 34px 22px 54px; }
+    
+   .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 20px 12px 28px;
+    }
+
+    .hero-copy {
+      text-align: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-copy p {
+      color: #5b5666;
+      font-size: 15px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .hero-sparkle {
+      width: 96px;
+      height: auto;
+      object-fit: contain;
+
+    }
+
+    .hero-sparkle.right {
+      transform: scaleX(-1);
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        gap: 12px;
+        padding: 16px 4px 22px;
+      }
+
+      .hero-sparkle {
+        width: 54px;
+      }
+    }
+
+    /* --- Controls Bar --- */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn,
+    .sort-select {
+      background: #ffffff;
+      border: 1px solid #dfd9e6;
+      color: #241f2e;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover,
+    .sort-select:hover {
+      border-color: #7c4dff;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 300px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #dfd9e6;
+      border-radius: 8px;
+      padding: 8px 12px 8px 32px;
+      font-size: 13px;
+      color: #14111a;
+    }
+
+    .count-note {
+      margin-left: auto;
+      font-size: 12px;
+      color: #6c6678;
+    }
+
+    /* --- section Cards --- */
+    .panel {
+      background: #ffffff;
+      border: 1px solid #ece6f2;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .albums-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .album-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: #fcfbfe;
+      border: 1px solid #efeaf5;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .album-card:hover {
+      border-color: #8b5cf6;
+    }
+
+    .cover-box {
+      width: 78px;
+      height: 92px;
+      border-radius: 10px;
+      background: #ece8f1;
+      color: #5b5568;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-meta h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-artist {
+      font-size: 12px;
+      color: #6b6578;
+      margin-bottom: 4px;
+    }
+
+    .card-rating {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-genre {
+      font-size: 11px;
+      color: #7c758a;
+      margin-bottom: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #7c3aed;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #6828d9;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #2b2538;
+      border: 1px solid #dcd5e6;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary.bookmarked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #7c3aed;
+    }
+
+    .view-more-wrap {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .view-more-btn {
+      background: transparent;
+      border: none;
+      color: #6d667a;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
+    /* --- Bookmarks Section --- */
+    .bookmarks-head h2 {
+      font-size: 20px;
+    }
+
+    .bookmarks-head p {
+      font-size: 12px;
+      color: #6f697c;
+      margin-bottom: 14px;
+    }
+
+    .bookmarks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .empty-slot {
+      border: 1.5px dashed #d5cde0;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #6f697c;
+      font-size: 12px;
+      min-height: 118px;
+    }
+
+    /* --- Pop-up --- */
+    .Lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 12, 22, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .hidden {
+      display: none !important; /* To close popup for album details */
+    }
+
+    .Lightbox-card {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .Lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .Lightbox-top h2 {
+      font-size: 22px;
+    }
+
+    .Lightbox-x {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      color: #5b5568;
+      cursor: pointer;
+    }
+
+    .Lightbox-header-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #ece8f1;
+    }
+
+    .Lightbox-cover {
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
+      background: #ece8f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6b6578;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .Lightbox-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .Lightbox-title {
+      font-size: 24px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .Lightbox-artist {
+      color: #6f697c;
+      margin: 4px 0 8px;
+    }
+
+    .Lightbox-rating {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .Lightbox-rating span {
+      font-weight: 400;
+      color: #6f697c;
+    }
+
+    .meta-list {
+      padding: 14px 0;
+      border-bottom: 1px solid #ece8f1;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      font-size: 14px;
+    }
+
+    .meta-label {
+      color: #6f697c;
+    }
+
+    .meta-value {
+      font-weight: 700;
+    }
+
+    .spotify-btn {
+      width: 100%;
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1px solid #dcd5e6;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .spotify-btn:disabled {
+      background: #f4f2f7;
+      color: #8a8493;
+      cursor: not-allowed;
+    }
+
+    .spotify-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1db954;
+      color: #ffffff;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .Lightbox-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .Lightbox-bookmark-btn {
+      background: #7c3aed;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .Lightbox-close-btn {
+      background: #ffffff;
+      color: #241f2e;
+      border: 1px solid #dcd5e6;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* --- footer css --- */
+      footer a 
+    {
+  margin-right: 14px;
+  color: #e2dce9;
+  text-decoration: none;
+    }
+
+    footer a:hover  
+    {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+    }
+ footer span { font-size: 13px; color: #c7c0d1; }
+
+    /* --- #EXTRAAA   Mobile & Tablet Responsiveness --- */
+    @media (max-width: 900px) {
+      .albums-grid,
+      .bookmarks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .nav-links a {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      .albums-grid,
+      .bookmarks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .Lightbox-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .Lightbox-footer-actions button {
+        flex: 1;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Music Addict" class="brand-logo" />
+        </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="album.html" class="active">Album</a>
+      <a href="genre.html">Genre</a>
+      <a href="login.html" id="loginLink">Login</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <img src="sparkle.png" alt="" class="hero-sparkle left">
+
+      <div class="hero-copy">
+        <h1>Find Your Favorite Albums!</h1>
+        <p>Save the ones you love and discover something new</p>
+      </div>
+
+      <img src="sparkle.png" alt="" class="hero-sparkle right">
+    </section>
+
+    <section class="toolbar" aria-label="Album filters">
+
+      <!-- Samepage hyperlink for bookmarks -->
+      <a href="#bookmarksSection" class="pill-btn">My Bookmarks</a>
+
+      <select id="sortSelect" class="sort-select">
+        <option value="default">Sort by</option>
+        <option value="rating-desc">Rating: High to Low</option>
+        <option value="title-asc">Title: A - Z</option>
+        <option value="year-desc">Newest First</option>
+      </select>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Search albums...">
+      </div>
+
+      <span class="count-note" id="albumCount">0 albums loaded</span>
+    </section>
+
+    <section class="panel">
+      <div id="albumsGrid" class="albums-grid"></div>
+      <div class="view-more-wrap">
+        <button type="button" id="viewMoreBtn" class="view-more-btn hidden">View more ∨</button>
+      </div>
+    </section>
+
+    <section id="bookmarksSection" class="panel">
+      <div class="bookmarks-head">
+        <h2>My Bookmarks</h2>
+        <p>Saved albums in your collection</p>
+      </div>
+      <div id="bookmarksGrid" class="bookmarks-grid"></div>
+    </section>
+  </main>
+
+  <!-- Album Pop-up html -->
+  <div id="albumLightbox" class="Lightbox-backdrop hidden">
+    <div class="Lightbox-card">
+      <div class="Lightbox-top">
+        <h2>Album Details</h2>
+        <button type="button" id="closeLightboxX" class="Lightbox-x">✕</button>
+      </div>
+
+      <div class="Lightbox-header-row">
+        <div class="Lightbox-cover" id="LightboxCoverBox">COVER</div>
+        <div>
+          <h3 class="Lightbox-title" id="LightboxTitle">ALBUM TITLE</h3>
+          <p class="Lightbox-artist" id="LightboxArtist">Artist Name</p>
+          <p class="Lightbox-rating">★ <span id="LightboxRating">0.0 (0 reviews)</span></p>
+        </div>
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-row">
+          <span class="meta-label">Type</span>
+          <span class="meta-value" id="LightboxType">Album</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Genre</span>
+          <span class="meta-value" id="LightboxGenre">Genre</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Released</span>
+          <span class="meta-value" id="LightboxReleased">YYYY-MM-DD</span>
+        </div>
+      </div>
+
+      <button type="button" id="spotifyBtn" class="spotify-btn">
+        <span class="spotify-dot">♪</span>
+        <span>Listen on Spotify ↗</span>
+      </button>
+
+      <div class="Lightbox-footer-actions">
+        <button type="button" id="LightboxBookmarkBtn" class="Lightbox-bookmark-btn">Bookmark Album</button>
+        <button type="button" id="LightboxCloseBtn" class="Lightbox-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><strong>Music Addict</strong> — Community album reviews</span>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="guidelines.html">Guidelines</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span>© 2026 Music Addict</span>
+  </footer>
+
+  <script src="album.js"></script>
+</body>
+</html>
