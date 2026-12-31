@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Addict - Genre</title>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @font-face {
+      font-family: "GeistPixel";
+      src: url("GeistPixel-Regular-VariableFont_ELSH.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      font-family: "GeistPixel", "Trebuchet MS", Arial, sans-serif;
+      background: #f8f6fa;
+      color: #160d1c;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, select, input { font-family: Arial, "Trebuchet MS", sans-serif; }
+
+    header, footer {
+      background: #110715;
+      color: #f3eff7;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    header a { color: #e2dce9; text-decoration: none; font-size: 14px; }
+    .brand { font-size: 22px; font-weight: 700; color: #fff; }
+    .brand-logo { display: block; height: 36px; width: auto; object-fit: contain; }
+
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { padding: 7px 15px; border-radius: 999px; }
+    nav a:hover { background: #736c89; }
+    nav .active { background: #2c1e36; color: #fff; }
+
+    main { width: 100%; max-width: 1160px; margin: 0 auto; padding: 34px 22px 54px; flex: 1; }
+
+    /* Hero/page intro */
+    .hero { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 20px 12px 28px; flex-wrap: wrap; }
+    .hero-img { width: 230px; max-width: 100%; height: auto; object-fit: contain; border-radius: 16px; }
+    .hero-copy { text-align: center; }
+    .hero-copy h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; margin-bottom: 8px; }
+    .hero-copy p { color: #5b5666; font-size: 15px; max-width: 360px; margin: 0 auto; }
+
+    /* Toolbar */
+    .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .pill-btn, .sort-select {
+      background: #ffffff; border: 1px solid #dfd9e6; color: #241f2e;
+      border-radius: 8px; padding: 8px 13px; font-size: 13px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill-btn:hover, .sort-select:hover { border-color: #7c4dff; }
+
+    .search-wrap { position: relative; flex: 1; min-width: 210px; max-width: 300px; }
+    .search-wrap input {
+      width: 100%; background: #ffffff; border: 1px solid #dfd9e6;
+      border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #14111a;
+    }
+    .count-note { margin-left: auto; font-size: 12px; color: #6c6678; }
+
+    /* Panels and Grids */
+    .panel { background: #ffffff; border: 1px solid #ece6f2; border-radius: 14px; padding: 18px; margin-bottom: 24px; }
+    .genres-grid, .saved-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .genre-card {
+      background: #fcfbfe; border: 1px solid #efeaf5; border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .genre-card:hover { border-color: #8b5cf6; }
+
+    /* keeps non-1:1 album covers from stretching */
+    .genre-thumb {
+      width: 100%; aspect-ratio: 4 / 3; border-radius: 9px; overflow: hidden;
+      background: #ece8f1; color: #5b5568; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    /* genre img*/
+    .genre-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .genre-name { font-size: 14px; font-weight: 700; }
+    .genre-count { font-size: 12px; color: #7c758a; margin-top: -4px; }
+    /*genre card+ its actions*/
+    .card-actions { display: flex; gap: 6px; margin-top: auto; flex-wrap: wrap; }
+    .btn-primary {
+      flex: 1; background: #7c3aed; color: #ffffff; border: none;
+      border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary:hover { background: #6828d9; }
+    .btn-secondary {
+      background: #ffffff; color: #2b2538; border: 1px solid #dcd5e6;
+      border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .btn-secondary.saved, .btn-primary.saved { background: #7c3aed; color: #ffffff; border-color: #7c3aed; }
+
+    .view-more-wrap { text-align: center; margin-top: 14px; }
+    .view-more-btn { background: transparent; border: none; color: #6d667a; font-size: 12px; cursor: pointer; padding: 4px 10px; }
+
+    .saved-head h2 { font-size: 20px; }
+    .saved-head p { font-size: 12px; color: #6f697c; margin-bottom: 14px; }
+
+    .empty-slot {
+      grid-column: span 2; border: 1.5px dashed #d5cde0; border-radius: 12px; padding: 18px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #6f697c; font-size: 12px; min-height: 140px; gap: 4px;
+    }
+
+    /* Lightbox Pop-up */
+    .Lightbox-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 12, 22, 0.65);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .hidden { display: none !important; }
+    .Lightbox-card { width: 100%; max-width: 560px; background: #ffffff; border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+    .Lightbox-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .Lightbox-top h2 { font-size: 22px; }
+    .Lightbox-x { background: transparent; border: none; font-size: 22px; color: #5b5568; cursor: pointer; }
+
+    .Lightbox-header-row { display: flex; gap: 18px; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #ece8f1; }
+    .Lightbox-cover {
+      width: 112px; height: 112px; border-radius: 14px; background: #ece8f1;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+      color: #6b6578; overflow: hidden; flex-shrink: 0;
+    }
+    .Lightbox-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .Lightbox-title { font-size: 22px; text-transform: uppercase; line-height: 1.15; }
+    .Lightbox-count { color: #7c3aed; font-size: 14px; font-weight: 700; margin-top: 4px; }
+
+    .meta-list { padding: 14px 0; border-bottom: 1px solid #ece8f1; }
+    .meta-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; gap: 12px; }
+    .meta-label { color: #6f697c; }
+    .meta-value { font-weight: 700; text-align: right; }
+
+    .view-albums-btn {
+      width: 100%; margin-top: 16px; background: #ffffff; border: 1px solid #dcd5e6;
+      border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 700; color: #7c3aed; cursor: pointer;
+    }
+    .Lightbox-footer-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .Lightbox-save-btn { background: #7c3aed; color: #ffffff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .Lightbox-close-btn { background: #ffffff; color: #241f2e; border: 1px solid #dcd5e6; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    footer span { font-size: 13px; color: #c7c0d1; }
+
+    /* Mobile & Tablet */
+    @media (max-width: 960px) {
+      .genres-grid, .saved-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      header, footer { padding: 12px 16px; }
+      nav { width: 100%; justify-content: space-between; gap: 4px; }
+      nav a { padding: 6px 10px; font-size: 13px; }
+      .genres-grid, .saved-grid { grid-template-columns: 1fr; }
+      .empty-slot { grid-column: auto; }
+      .Lightbox-header-row { flex-direction: column; align-items: flex-start; }
+      .Lightbox-footer-actions button { flex: 1; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="home.html">Music Addict</a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="album.html">Album</a>
+      <a href="genre.html" class="active">Genre</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="genreimg.png" alt="Explore genres illustration" class="hero-img">
+      <div class="hero-copy">
+        <h1>Explore Every Genre!</h1>
+        <p>Browse sounds by vibe, discover sub-genres, and save your favorites!</p>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <a href="#savedGenresSection" class="pill-btn">My Saved</a>
+      <select id="sortSelect" class="sort-select">
+        <option value="default">Sort by</option>
+        <option value="name-asc">Name: A - Z</option>
+        <option value="count-desc">Most Albums</option>
+        <option value="score-desc">Highest Score</option>
+      </select>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Search genres...">
+      </div>
+      <span class="count-note" id="genreCount">0 of 0 genres</span>
+    </section>
+
+    <section class="panel">
+      <div id="genresGrid" class="genres-grid"></div>
+      <div class="view-more-wrap">
+        <button type="button" id="viewMoreBtn" class="view-more-btn hidden">View more</button>
+      </div>
+    </section>
+
+    <section id="savedGenresSection" class="panel">
+      <div class="saved-head">
+        <h2>My Saved Genres</h2>
+        <p>Saved locally in your browser.</p>
+      </div>
+      <div id="savedGenresGrid" class="saved-grid"></div>
+    </section>
+  </main>
+
+  <!-- Genre Overview Lightbox -->
+  <div id="genreLightbox" class="Lightbox-backdrop hidden">
+    <div class="Lightbox-card">
+      <div class="Lightbox-top">
+        <h2>Genre Overview</h2>
+        <button type="button" id="closeLightboxX" class="Lightbox-x">✕</button>
+      </div>
+
+      <div class="Lightbox-header-row">
+        <div class="Lightbox-cover" id="LightboxCoverBox">GENRE COVER</div>
+        <div>
+          <h3 class="Lightbox-title" id="LightboxTitle">GENRE NAME</h3>
+          <p class="Lightbox-count" id="LightboxCount">Count: 0 Albums</p>
+        </div>
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-row"><span class="meta-label">Top Rated Album</span><span class="meta-value" id="LightboxTopAlbum">Album Name</span></div>
+        <div class="meta-row"><span class="meta-label">Featured Artist</span><span class="meta-value" id="LightboxArtist">Artist Name</span></div>
+        <div class="meta-row"><span class="meta-label">Average Score</span><span class="meta-value" id="LightboxScore">★ 0.0</span></div>
+      </div>
+
+      <button type="button" id="viewGenreAlbumsBtn" class="view-albums-btn">View All Albums In this Genre ↗</button>
+
+      <div class="Lightbox-footer-actions">
+        <button type="button" id="LightboxSaveBtn" class="Lightbox-save-btn">☆ Save Genre</button>
+        <button type="button" id="LightboxCloseBtn" class="Lightbox-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><strong>Music Addict</strong> — Community album reviews</span>
+    <span>© 2026 Music Addict</span>
+  </footer>
+
+  <script src="genre.js"></script>
+</body>
+</html>

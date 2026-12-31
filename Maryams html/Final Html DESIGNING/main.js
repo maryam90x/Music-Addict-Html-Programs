@@ -1,5 +1,6 @@
 var albums = [];
 var reviews = []; // Stored in memory
+var currentUser = null; // Tracks logged-in account from backend session
 
 function loadHomeData() // Pulls albums and reviews from backend
 {
@@ -9,15 +10,24 @@ function loadHomeData() // Pulls albums and reviews from backend
     .then(function (data) {
       albums = data.albums || [];
       reviews = data.reviews || [];
+      currentUser = data.user || data.currentUser || null;
       showAlbums();
       showReviews();
     })
     .catch(function () {
       albums = [];
       reviews = [];
+      currentUser = null;
       showAlbums();
       showReviews();
     });
+}
+
+// Redirects guests to login since reviews require an account
+function requireLoginForReview() {
+  if (currentUser) return true;
+  window.location.href = "login.html?redirect=" + encodeURIComponent("index.html");
+  return false;
 }
 
 // this here builds the album cards and fills the dropdown meun in the review popup
@@ -30,8 +40,11 @@ function showAlbums() {
   for (var i = 0; i < albums.length; i++)  //card-building code once for every album 
     {
     var a = albums[i];
+    var coverHtml = a.cover
+      ? '<img src="' + a.cover + '" alt="' + a.title + '" />'
+      : "COVER";
     grid.innerHTML +=
-      '<div class="album"><div class="cover">COVER</div><div>' +
+      '<div class="album"><div class="cover">' + coverHtml + '</div><div>' +
       "<strong>" + a.title + "</strong>" +
       "<small>" + a.artist + "</small>" +
       "<small>★ " + a.score + " · " + a.genre + "</small>" +
@@ -80,12 +93,16 @@ function toggleLike(i) {
     .then(function () { loadHomeData(); });
 }
 
-var modal = document.getElementById("modal");
-document.getElementById("openModal").onclick = function () { modal.classList.add("open"); }; // Open and close the Write A Review pop-up
-document.getElementById("closeModal").onclick = function () { modal.classList.remove("open"); };
+var Lightbox = document.getElementById("Lightbox");
+document.getElementById("openLightbox").onclick = function () {
+  if (!requireLoginForReview()) return;
+  Lightbox.classList.add("open");
+}; // Open and close the Write A Review pop-up
+document.getElementById("closeLightbox").onclick = function () { Lightbox.classList.remove("open"); };
 
 document.getElementById("reviewForm").onsubmit = function (e) {
   e.preventDefault();
+  if (!requireLoginForReview()) return;
   var body = document.getElementById("reviewInput").value.trim();
   if (!body) return;
 
@@ -99,11 +116,18 @@ document.getElementById("reviewForm").onsubmit = function (e) {
       body: body
     })
   })
-    .then(function (res) { return res.json(); })
-    .then(function () 
+    .then(function (res) {
+      if (res.status === 401) {
+        window.location.href = "login.html?redirect=" + encodeURIComponent("index.html");
+        return null;
+      }
+      return res.json();
+    })
+    .then(function (data) 
     { //this here it waits for the backend to confirm the review was saved, then clears the form
+      if (!data) return;
       e.target.reset();
-      modal.classList.remove("open");
+      Lightbox.classList.remove("open");
       loadHomeData();
     });
 };

@@ -14,17 +14,21 @@
       scroll-behavior: smooth;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @font-face {
+      font-family: "GeistPixel";
+      src: url("GeistPixel-Regular-VariableFont_ELSH.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
     }
 
     body {
       font-family: "GeistPixel", "Trebuchet MS", Arial, sans-serif;
-      background: #FBF7F7;
-      color: #14111a;
-      line-height: 1.45;
+      background: #f8f6fa;
+      color: #160d1c;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -35,23 +39,6 @@
     input {
       font-family: Arial, "Trebuchet MS", sans-serif;
     }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-@font-face {
-  font-family: "GeistPixel";
-  src: url("GeistPixel-Regular-VariableFont_ELSH.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-body {
-  font-family: "GeistPixel", "Trebuchet MS", Arial, sans-serif;
-  background: #f8f6fa;
-  color: #160d1c;
-  line-height: 1.5;
-}
 
     header, footer {
       background: #110715;
@@ -64,14 +51,14 @@ body {
       gap: 14px;
     }
 
-    header a, footer a { color: #e2dce9; text-decoration: none; font-size: 14px; }
+    header a { color: #e2dce9; text-decoration: none; font-size: 14px; }
     .brand { font-size: 22px; font-weight: 700; color: #fff; }
 
     .brand-logo {
-    display: block;
-    height: 36px;
-    width: auto;
-    object-fit: contain;
+      display: block;
+      height: 36px;
+      width: auto;
+      object-fit: contain;
     }
 
     nav { display: flex; gap: 6px; }
@@ -79,9 +66,9 @@ body {
     nav a:hover { background: #736c89; }
     nav .active { background: #2c1e36; color: #fff; }
 
-    main { max-width: 1160px; margin: 0 auto; padding: 34px 22px 54px; }
-    
-   .hero {
+    main { width: 100%; max-width: 1160px; margin: 0 auto; padding: 34px 22px 54px; flex: 1; }
+
+    .hero {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -110,7 +97,6 @@ body {
       width: 96px;
       height: auto;
       object-fit: contain;
-
     }
 
     .hero-sparkle.right {
@@ -210,8 +196,8 @@ body {
     }
 
     .cover-box {
-      width: 78px;
-      height: 92px;
+      width: 84px;
+      aspect-ratio: 1 / 1;
       border-radius: 10px;
       background: #ece8f1;
       color: #5b5568;
@@ -400,7 +386,7 @@ body {
 
     .Lightbox-cover {
       width: 112px;
-      height: 112px;
+      aspect-ratio: 1 / 1;
       border-radius: 14px;
       background: #ece8f1;
       display: flex;
@@ -525,20 +511,7 @@ body {
     }
 
     /* --- footer css --- */
-      footer a 
-    {
-  margin-right: 14px;
-  color: #e2dce9;
-  text-decoration: none;
-    }
-
-    footer a:hover  
-    {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-    }
- footer span { font-size: 13px; color: #c7c0d1; }
+    footer span { font-size: 13px; color: #c7c0d1; }
 
     /* --- #EXTRAAA   Mobile & Tablet Responsiveness --- */
     @media (max-width: 900px) {
@@ -589,8 +562,8 @@ body {
 
   <header class="topbar">
     <a href="index.html" class="brand">
-        <img src="logo.jpg" alt="Music Addict" class="brand-logo" />
-        </a>
+      <img src="logo.jpg" alt="Music Addict" class="brand-logo" />
+    </a>
 
     <nav class="nav-links">
       <a href="index.html">Home</a>
@@ -693,11 +666,6 @@ body {
 
   <footer>
     <span><strong>Music Addict</strong> — Community album reviews</span>
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="guidelines.html">Guidelines</a>
-      <a href="contact.html">Contact</a>
-    </div>
     <span>© 2026 Music Addict</span>
   </footer>
 

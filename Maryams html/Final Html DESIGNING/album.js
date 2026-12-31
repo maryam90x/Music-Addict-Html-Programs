@@ -216,5 +216,5 @@ search.oninput = () => {
 };
 sort.onchange = showAlbums;
 
-// BACKEND OPTIONAL: logout session endpoint, if the app uses sessions or cookies.
+// BACKEND OPTIONAL
 loadAlbums();
